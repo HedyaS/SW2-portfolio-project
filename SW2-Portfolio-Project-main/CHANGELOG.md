@@ -18,7 +18,22 @@ the following form: YYYY.0M.0D.
 
 ### Added
 
-- FeatureNeuronSecodary Methods
+- Designed abstract class `FeatureNeuronSecondary` for FeatureNeuron component
+- Implemented all secondary methods (`weightedSum`, `predict`, `train`,
+  `mostInfluentialFeature`) using only kernel and Standard methods
+- Implemented the common methods `toString`, `equals`, and `hashCode`
+  using only kernel and Standard methods
+- Added assertions that check each method's preconditions and the
+  preconditions of every kernel method call (design by contract)
+
+### Updated
+
+- Changed design to include a `hasFeature` kernel method, because
+  `addFeature` requires that a name is not already a feature, and the kernel
+  had no way for clients to check that precondition
+- Changed secondary methods to use a temporary `FeatureNeuron` (made with
+  `newInstance`) instead of a temporary `Map`, because the abstract class
+  cannot access the representation
 
 
 ## [2026.12.04]
