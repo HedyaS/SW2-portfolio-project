@@ -1,3 +1,5 @@
+package components.featureneuron;
+
 import components.map.Map;
 import components.map.Map1L;
 
@@ -126,7 +128,7 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
     public String toString() {
         // builds something like : { bias=0.5, features={age = 0.2}}
         double b = bias(this);
-        StringBuilder sb = new StringBuilder("{bias= " + b + ", features={");
+        StringBuilder sb = new StringBuilder("{bias=" + b + ", features={");
 
         FeatureNeuron temp = this.newInstance();
         boolean first = true;

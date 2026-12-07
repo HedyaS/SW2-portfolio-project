@@ -1,3 +1,5 @@
+package components.featureneuron;
+
 import components.map.Map;
 import components.map.Map1L;
 
