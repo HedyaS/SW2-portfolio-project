@@ -5,10 +5,15 @@ import components.map.Map1L;
  * {@code FeatureNeuron} represented as a {@code Map} from feature names to
  * weights, plus a {@code double} bias.
  *
- * @convention <pre>
- * $this.weights is not null, and no key or value is in $this.weights is null ($this.bias may be any double)
+ * * @convention <pre>
+ * $this.weights is not null, and
+ * no key or value in $this.weights is null
+ * ($this.bias may be any double)
+ * </pre>
+ *
  * @correspondence <pre>
- * this.features = the set of (name, weight) pairs in $this.weights, this.bias = $this.bias
+ * this.features = the set of (name, weight) pairs in $this.weights, and
+ * this.bias = $this.bias
  * </pre>
  *
  * @author Hedya Sangam
@@ -33,6 +38,7 @@ public class FeatureNeuron1L extends FeatureNeuronSecondary {
      * Creator of initial representation.
      */
     private void createNewRep() {
+        // An empty neuron: no features and a bias of 0
         this.weights = new Map1L<>();
         this.bias = 0.0;
     }
@@ -54,6 +60,7 @@ public class FeatureNeuron1L extends FeatureNeuronSecondary {
 
     @Override
     public final FeatureNeuron newInstance() {
+        // Make a new, empty object of the same class as this
         try {
             return this.getClass().getConstructor().newInstance();
         } catch (ReflectiveOperationException e) {
@@ -81,6 +88,7 @@ public class FeatureNeuron1L extends FeatureNeuronSecondary {
         FeatureNeuron1L localSource = (FeatureNeuron1L) source;
         this.weights = localSource.weights;
         this.bias = localSource.bias;
+        // Give source a fresh rep so the two neurons don't share one Map
         localSource.createNewRep();
     }
 
@@ -116,6 +124,7 @@ public class FeatureNeuron1L extends FeatureNeuronSecondary {
 
     @Override
     public final double replaceBias(double b) {
+        // Save the old bias before overwriting it
         double oldBias = this.bias;
         this.bias = b;
         return oldBias;
