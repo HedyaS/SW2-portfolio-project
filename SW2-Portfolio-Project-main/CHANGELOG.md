@@ -14,6 +14,24 @@ the following form: YYYY.0M.0D.
 // Security in case of vulnerabilities.
 
 
+
+
+## [2026.12.06]
+
+### Added
+
+- Designed kernel implementation `FeatureNeuron1L` for FeatureNeuron
+  component, represented as a `Map<String, Double>` of weights and a
+  `double` bias
+- Added convention and correspondence for `FeatureNeuron1L`
+
+### Updated
+
+- Changed `toString` output format to `{bias=..., features={...}}` for
+  readability
+
+
+
 ## [2026.12.05]
 
 ### Added
