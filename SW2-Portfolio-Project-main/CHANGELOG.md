@@ -14,7 +14,32 @@ the following form: YYYY.0M.0D.
 // Security in case of vulnerabilities.
 
 
+## [2026.12.07]
 
+### Added
+
+- Designed test suite for FeatureNeuron component: 44 JUnit tests in
+  `FeatureNeuron1LTest` (constructor, kernel, and Standard methods) and
+  `FeatureNeuronTest` (secondary methods, `toString`, `equals`, and
+  `hashCode`)
+- Designed two different use cases for FeatureNeuron component:
+  `PatientRiskDemo` (trains on patient data to predict risk and report the
+  most influential feature) and `LogicGate` (uses FeatureNeuron as its
+  representation to learn AND, OR, and NAND, and shows that a single neuron
+  cannot learn XOR)
+- Added `package-info.java` documenting the `components.featureneuron`
+  package
+- Added Javadoc to every secondary and common method in
+  `FeatureNeuronSecondary`
+
+### Updated
+
+- Changed project structure to place the component in the
+  `components.featureneuron` package
+- Fixed `toString` formatting (removed an extra space after `bias=`), which
+  was caught by the new tests
+- Fixed Checkstyle warnings (missing newline at end of file, design for
+  extension)
 
 ## [2026.12.06]
 
