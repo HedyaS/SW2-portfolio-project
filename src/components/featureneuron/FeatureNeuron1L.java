@@ -32,7 +32,7 @@ public class FeatureNeuron1L extends FeatureNeuronSecondary {
     private Map<String, Double> weights;
 
     /**
-     * The bias: a weight whose input is always 1
+     * The bias: a weight whose input is always 1.
      */
     private double bias;
 

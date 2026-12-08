@@ -34,6 +34,15 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
      * Secondary methods
      */
 
+    /**
+     * Computes the bias plus each weight times its matching value, using only
+     * kernel methods. Subclasses may override this for efficiency, as long as
+     * they follow the contract in {@code FeatureNeuron}.
+     *
+     * @param features
+     *            maps each feature name to its value for one example
+     * @return the weighted sum
+     */
     @Override
     public double weightedSum(Map<String, Double> features) {
         assert features != null : "Violation of: features is not null";
@@ -49,8 +58,8 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
             assert features.hasKey(f.key()) : "Violation of: features has "
                     + "every feature name of this";
             sum = sum + f.value() * features.value(f.key());
-            // all names are already unique, so f.key() is never
-            // already in temp assert checks addFeature's precodition
+            // names in this are unique, so f.key() is never already in
+            // temp; the assert checks addFeature's precondition
             assert !temp.hasFeature(f.key()) : "Violation of: name is not "
                     + "already a feature of temp";
             temp.addFeature(f.key(), f.value());
@@ -61,6 +70,15 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
         return sum;
     }
 
+    /**
+     * Computes the sigmoid of the weighted sum, a value between 0 and 1.
+     * Subclasses may override this for efficiency, as long as they follow the
+     * contract in {@code FeatureNeuron}.
+     *
+     * @param features
+     *            maps each feature name to its value for one example
+     * @return the neuron's prediction, between 0 and 1
+     */
     @Override
     public double predict(Map<String, Double> features) {
         assert features != null : "Violation of: features is not null";
@@ -69,6 +87,19 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
         return 1.0 / (1.0 + Math.exp(-z));
     }
 
+    /**
+     * Performs one training step using only kernel methods: every weight and
+     * the bias are nudged so the prediction moves toward {@code label}.
+     * Subclasses may override this for efficiency, as long as they follow the
+     * contract in {@code FeatureNeuron}.
+     *
+     * @param features
+     *            maps each feature name to its value for one example
+     * @param label
+     *            the correct answer (1 = positive, 0 = negative)
+     * @param learningRate
+     *            how big each nudge is
+     */
     @Override
     public void train(Map<String, Double> features, double label,
             double learningRate) {
@@ -96,6 +127,13 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
         this.transferFrom(temp);
     }
 
+    /**
+     * Finds the feature with the largest weight in size (ignoring the sign)
+     * using only kernel methods. Subclasses may override this for efficiency,
+     * as long as they follow the contract in {@code FeatureNeuron}.
+     *
+     * @return the name of the most influential feature
+     */
     @Override
     public String mostInfluentialFeature() {
         assert this.numFeatures() > 0 : "Violation of: numFeatures() > 0";
@@ -124,9 +162,17 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
      * Common methods (from Object) -----------------------------------------
      */
 
+    /**
+     * Reports this neuron as a String like
+     * {@code {bias=0.5, features={age=0.2, glucose=1.3}}}. Features may appear
+     * in any order. Uses only kernel methods. Subclasses may override this for
+     * efficiency.
+     *
+     * @return the String form of this neuron
+     */
     @Override
     public String toString() {
-        // builds something like : { bias=0.5, features={age = 0.2}}
+        // builds something like : {bias=0.5, features={age = 0.2}}
         double b = bias(this);
         StringBuilder sb = new StringBuilder("{bias=" + b + ", features={");
 
@@ -150,12 +196,21 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
         return sb.toString();
     }
 
+    /**
+     * Reports whether {@code obj} is a {@code FeatureNeuron} with the same
+     * features, weights, and bias as this. Uses only kernel methods, and
+     * restores both neurons. Subclasses may override this for efficiency.
+     *
+     * @param obj
+     *            the object to compare with this
+     * @return true if obj equals this, false otherwise
+     */
     @Override
     public boolean equals(Object obj) {
         // the returned answer is only true if it passes every check
         boolean result = false;
         if (obj == this) {
-            // same object- definitly equal
+            // same object- definitely equal
             result = true;
         } else if (obj instanceof FeatureNeuron) {
             // instanceof is false for null, so null stays not equal
@@ -196,6 +251,13 @@ public abstract class FeatureNeuronSecondary implements FeatureNeuron {
         return result;
     }
 
+    /**
+     * Reports a hash code for this neuron, built using only kernel methods.
+     * Equal neurons always get equal hash codes, no matter what order their
+     * features were added in. Subclasses may override this for efficiency.
+     *
+     * @return the hash code for this neuron
+     */
     @Override
     public int hashCode() {
         // equal neurons must give equal hash codes. Adding up a value per
