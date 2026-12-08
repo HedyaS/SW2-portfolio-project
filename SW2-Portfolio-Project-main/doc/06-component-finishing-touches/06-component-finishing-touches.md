@@ -307,48 +307,58 @@ Take some time to fill them out honestly.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+This project really helped me fully understand software development, what goes into, and how each part is connected and built off of something else. Designing the kernal methods and building a custom class and buidling it from the ground up really helped me see the conections between each part, and now I feel like i have a better understanding of how everythign works and I could do this again with another idea if i wanted to. I think that testing withought an answer key is also important to know how to do because it is important to go through all of the possible senarios when builing something that goes into the real world. Using gitHub and spesific acios like pulling/pushing, having a change log, etc. also helped me better understand how everything will mostlyiky be organized as in a professional enviroment.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+Some gaps which I saw within my own work/thinkig include operator order: hash = hash + a ^ b runs as (hash + a) ^ b, I noticed and fixed it with +=. I also had to pay alot of attention to all the brackets I wa using and where i was writing in the code to make sure that the action would be don when it really should be and not too early/too late. I also learned about how the import says where a class lives, and not where the file goes. I also misjudged where some of the methods would origainaly - kernal vs. secondary, so I had to go back and rethik that a little bit. Another big this I understood is how important math ad backround/former understanding of the topic really is. If i didn't know annything about how neurons or LLMs I litterly would of had no idea what to do at all. Understanding the role of bias and f( the neuron's weight)  vs. features(the patients value) and how the training/learning part would actully work on a super broad sense were really important to having this work properly. When trying to fix all these gaps there was a lot of back and forth work between google, notes, "what does this mean" or "is this correct/on the right track" messeges to claude, etc. But Over all I think i got alot of input and exerience which I got from completing this project which i wouldn't of have in a class.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+If anything I am more interested and ixited to make more things now. The prossess itself was so annoying and frusterating at times, but Over all looking at what I built It was fun to go through the stages and see the progress being done. From just making a proof of concept to actually havig done it and trying to fix the mistakes and seeking it some to life more every time i completed a task it was really cool and fun to do. Before this I never actually fiished a personal project of mine, so im glad that i finally finished one now. At the begennign /before this class/project I really thought of softare engineering a a surface level thig, but now after making a class and methods from scrach and seeing each part build of off another it is something I enjoy learning about.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
 > However, there are plenty of other skills you may have picked up through
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
-
-<!-- TODO: discuss -->
+Non-software: splitting a big project into 6 parts, managing a deadline (12/9) around other commitments, reading documentation, debugging methodically, explaining technical ideas to myself ad others
+- Java interfaces vs. abstract classes vs. classes, @Override, final, static, packages and package-info.java
+- design by contract: @requires, @ensures, @updates, #this, @mathmodel, @initially, convention and correspondence, and assert for preconditions
+- JUnit testing: 44 tests, a tolerance (DELTA) for comparing doubles, and tests that confirm a method leaves the object unchanged
+- Checkstyle and clean code: named constants instead of magic numbers, Javadoc, line length
+- git and GitHub Desktop
+- ML basics: weights, bias, sigmoid, error, learning rate, training loops, interpretability
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- A Java component following the OSU discipline: 2 interfaces, an abstract class and a kernel implementation
+- 5 kernel methods, 4 secondary methods, plus equals, hashCode and toString
+- 44 JUnit tests covering every method
+- logistic-regression training (a sigmoid neuron with gradient-descent-style updates)
+- interpretability: reports which feature drives the prediction
+- 2 use cases: patient risk prediction, and a logic gate that learns AND, OR and NAND, plus a demonstration of the XOR limit
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+I think that this project lead me closer to what I have been wanting to do: Healthcare + AI.  My compoenent predics risk from health features, and I thought about ethics a bit (why I added the "not ac actual medical tool" comment). Interprebility is also an important this I focused on a little bit with the mostInfluencialFeature method- the method basically tells which input matters the most. I also taught myself how a neuron really works and the mathamatics behind it. I can also use this project to build off of for future projects If i wanted to, for example making the scal of this single neuron bigger, adding multiple neurons to this, etc.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+I could try to expand on this project by stacking multiple neurons like this ito layers and make it go through more logig gates, or make it learn XOR, i can also try doing this on a real public data set, I want to publish this  and set up gitHub actions as well. I could probobly use this in hachathons or contonnue reaserch with this as well.
 
 ### Changelog
 
-<!-- TODO: update CHANGELOG then delete this comment -->
+
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -384,7 +394,7 @@ request merge (or at least tag your commits). This is not required.
 
 ### Submission
 
-<!-- TODO: read the submission instructions then delete this comment -->
+
 
 Assuming that your project is in a GitHub repo somewhere and your changes are on
 a proof-of-concept branch, then what we'll want you to do is create a pull
@@ -436,6 +446,6 @@ If you'd like to give feedback for this assignment (or any assignment, really),
 make use of [this survey][survey]. Your feedback helps make assignments
 better for future students.
 
-<!-- TODO: follow the link to share your feedback then delete this comment -->
+
 
 [survey]: https://forms.gle/dumXHo6A4Enucdkq9

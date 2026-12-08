@@ -16,7 +16,7 @@ this, you have the following student's mildly edited testimonial to thank:
 > I recently heard that you were considering removing the portfolio project
 > from future semesters, and I wanted to share my experience because that
 > **assignment genuinely helped me discover my interest in control systems.**
-> 
+>
 > After taking your class, I joined \[a control systems lab\] over the summer.
 > There, I worked on autonomous vehicle systems, including PID controller tuning
 > and real-vehicle testing.
@@ -25,7 +25,7 @@ this, you have the following student's mildly edited testimonial to thank:
 > seeing how PID tuning affects the behavior of a real vehicle just a few months
 > later. I've attached a photo of our research vehicle at the testing site; in
 > case you'd be interested in seeing where that project eventually led me.
-> 
+>
 > Looking back, I feel that your portfolio project accomplished exactly what it
 > was intended to do for me: it encouraged me to explore something I was genuinely
 > interested in and helped shape the direction I now hope to pursue in graduate
@@ -35,7 +35,7 @@ this, you have the following student's mildly edited testimonial to thank:
 > It really made a difference for me.
 
 Hopefully, this also encourages you to complete the project honestly. I would
-rather not grade something that you have not written. It's genuinely 
+rather not grade something that you have not written. It's genuinely
 soul-crushing.
 
 ## Recommended Steps to Get Started
@@ -45,7 +45,7 @@ a bit easier.
 
 ### Step 1: Create a Repo From This Template
 
-<!-- TODO: use GitHub to create a repo from this template -->
+
 
 Assuming you're reading this README from GitHub, you can make use of this
 repo by clicking the `Use this template` button in the top-right corner of
@@ -62,7 +62,7 @@ feature of letting you open a repo directly in VSCode from the
 
 ### Step 2: Install Recommended Plugins
 
-<!-- TODO: install recommended plugins and delete this comment -->
+
 
 When you open VSCode with this project, you should get a notification in the
 bottom right corner that there are some recommended extensions to install.
@@ -72,7 +72,7 @@ extensions listed.
 
 ### Step 3: Install the Latest JDK
 
-<!-- TODO: install latest JDK and delete this comment -->
+
 
 If you do not have an available JDK on your system, you may be prompted to
 install one by VSCode. The default seems to be Red Hat's OpenJDK, which seems to
@@ -82,7 +82,7 @@ installing the latest JDK [directly from Oracle's site][jdk-downloads].
 
 ### Step 4: Add Key Libraries to Project
 
-<!-- TODO: add key libraries to project and delete this comment -->
+
 
 As you are probably all aware at this point, you need the components jar to get
 anything running. My advice is to [download it from here][components-jar]. Then,
@@ -107,7 +107,7 @@ template.
 
 ## Next Steps
 
-<!-- TODO: navigate to doc/DIRECTIONS.md and delete this comment -->
+
 
 Now that you have everything setup, you can begin crafting your component. All
 of the directions you need to get started are in the

@@ -18,6 +18,7 @@ the following form: YYYY.0M.0D.
 
 ### Added
 
+- Completed the portfolio project reflection
 - Designed test suite for FeatureNeuron component: 44 JUnit tests in
   `FeatureNeuron1LTest` (constructor, kernel, and Standard methods) and
   `FeatureNeuronTest` (secondary methods, `toString`, `equals`, and
@@ -27,8 +28,6 @@ the following form: YYYY.0M.0D.
   most influential feature) and `LogicGate` (uses FeatureNeuron as its
   representation to learn AND, OR, and NAND, and shows that a single neuron
   cannot learn XOR)
-- Added `package-info.java` documenting the `components.featureneuron`
-  package
 - Added Javadoc to every secondary and common method in
   `FeatureNeuronSecondary`
 
