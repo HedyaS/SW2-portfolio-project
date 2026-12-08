@@ -18,6 +18,10 @@ import components.map.Map;
  * and checks the result with {@code equals}. Most tests also check that methods
  * which should not change a neuron leave it unchanged.
  *
+ * Numeric literals in these tests are hand-computed expected values and sample
+ * inputs, so I have written them directly instead of constants/a bunch of final
+ * numbers.
+ *
  * @author Hedya Sangam
  */
 public final class FeatureNeuron1LTest {

@@ -16,8 +16,14 @@ import components.map.Map1L;
  * common methods ({@code toString}, {@code equals}, {@code hashCode}) of
  * {@code FeatureNeuron}, tested through {@code FeatureNeuron1L}.
  *
+ *
+ * Numeric literals in these tests are hand-computed expected values and sample
+ * inputs, so I have written them directly instead of constants/a bunch of final
+ * numbers.
+ *
  * @author Hedya Sangam
  */
+
 public final class FeatureNeuronTest {
 
     /**
