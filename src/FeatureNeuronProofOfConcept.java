@@ -101,7 +101,7 @@ public class FeatureNeuronProofOfConcept {
     }
 
     // =====================================================================
-    // Secondary methods (use ONLY the kernel methods above!)
+    // Secondary methods
     // =====================================================================
 
     /**
