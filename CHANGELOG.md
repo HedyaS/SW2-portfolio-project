@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026.12.09]
+
+### Updated
+
+- Expanded the README introduction to summarize what the component does and what's included
+- Rewrote the README "What's Next" section with specific next step (reading data from a CSV file, and connecting neurons into layers to learn XOR)
+- Changed `PatientRiskDemo` to print all three feature values for the new patient, since the prediction uses every feature, not just cholesterol
+
 ## [2026.12.08]
 
 ### Added

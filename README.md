@@ -1,7 +1,7 @@
 
 # FeatureNeuron
 
-An artificial neuron, built from scratch, that learns from labeled data and explains its own predictions.  The weights are labeled by feature names (e.g. "bloodPressure", "cholesterol"). After training, it can report which feature had the biggest impact on its prediction. 
+An artificial neuron, built from scratch, that learns from labeled data and explains its own predictions.  The weights are labeled by feature names (e.g. "bloodPressure", "cholesterol"). After training, it can report which feature had the biggest impact on its prediction.
 This is a portfolio project for Software 2 at OSU.
 
 ## Why I Built This
@@ -100,7 +100,7 @@ lib/                              OSU components.jar and JUnit
 
 ## What's Next
 
-I can use this project to build off of for future projects if I wanted to, for example, by making the scale of this single neuron bigger, adding multiple neurons to this, etc.
+Right now the demos use hard-coded example data, so a next step would be to create a program that reads any CSV file, uses its header row as the feature names, and trains a FeatureNeuron on that real data. I could also take this a bit further by connecting multiple artificial neurons into layers to build a small nearual network. This would be able to learn things that a single neuron cannot: for example, XOR. This would also be one of the smaller basic building blocks which play into much larger models such as LLMs.
 
 ## Disclaimer
 
