@@ -17,7 +17,8 @@ public final class PatientRiskDemo {
     /**
      * Column positions in each row of patient data.
      */
-    private static final int AGE = 0, HEART_RATE = 1, GLUCOSE = 2, LABEL = 3;
+    private static final int BLOOD_PRESSURE = 0, BMI = 1, CHOLESTEROL = 2,
+            LABEL = 3;
 
     /**
      * How many times to show the neuron every patient.
@@ -30,8 +31,8 @@ public final class PatientRiskDemo {
     private static final double LEARNING_RATE = 0.5;
 
     /**
-     * Made-up patients: {age, heartRate, glucose, label}. Values are scaled to
-     * be between 0 and 1; label 1 = high risk, 0 = low risk.
+     * Made-up patients: {blood pressure, BMI, cholesterol, label}. Values are
+     * scaled to be between 0 and 1; label 1 = high risk, 0 = low risk.
      */
     private static final double[][] PATIENTS = { { 0.3, 0.4, 0.9, 1 },
             { 0.5, 0.5, 0.8, 1 }, { 0.7, 0.6, 0.85, 1 }, { 0.6, 0.5, 0.2, 0 },
@@ -52,9 +53,9 @@ public final class PatientRiskDemo {
      */
     private static Map<String, Double> makePatient(double[] row) {
         Map<String, Double> p = new Map1L<>();
-        p.add("age", row[AGE]);
-        p.add("heartRate", row[HEART_RATE]);
-        p.add("glucose", row[GLUCOSE]);
+        p.add("bloodPressure", row[BLOOD_PRESSURE]);
+        p.add("BMI", row[BMI]);
+        p.add("cholesterol", row[CHOLESTEROL]);
         return p;
     }
 
@@ -85,9 +86,9 @@ public final class PatientRiskDemo {
     public static void main(String[] args) {
         // A neuron with three health features, all starting at weight 0
         FeatureNeuron neuron = new FeatureNeuron1L();
-        neuron.addFeature("age", 0.0);
-        neuron.addFeature("heartRate", 0.0);
-        neuron.addFeature("glucose", 0.0);
+        neuron.addFeature("bloodPressure", 0.0);
+        neuron.addFeature("BMI", 0.0);
+        neuron.addFeature("cholesterol", 0.0);
         System.out.println("Untrained neuron: " + neuron);
 
         System.out.println("\nBefore training:");
@@ -109,8 +110,10 @@ public final class PatientRiskDemo {
 
         // A patient the neuron has never seen
         final double[] newPatient = { 0.4, 0.5, 0.75 };
-        System.out.printf("%nNew patient (glucose %.2f): predicted risk %.3f%n",
-                newPatient[GLUCOSE], neuron.predict(makePatient(newPatient)));
+        System.out.printf(
+                "%nNew patient (cholesterol %.2f): predicted risk %.3f%n",
+                newPatient[CHOLESTEROL],
+                neuron.predict(makePatient(newPatient)));
 
         System.out.println("\nNote: this data is made up for demonstration. "
                 + "This is not a medical tool.");
