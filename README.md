@@ -1,7 +1,8 @@
 
 # FeatureNeuron
 
-This is an artificial neuron whose weights are labeled by feature names (ex. "age", "cholesterol"). It can learn from patient data and show which feature had the biggest impact on its prediction. This is a portfolio project for Software 2 at OSU.
+An artificial neuron, built from scratch, that learns from labeled data and explains its own predictions.  The weights are labeled by feature names (e.g. "bloodPressure", "cholesterol"). After training, it can report which feature had the biggest impact on its prediction. 
+This is a portfolio project for Software 2 at OSU.
 
 ## Why I Built This
 
