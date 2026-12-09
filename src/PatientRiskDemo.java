@@ -111,7 +111,9 @@ public final class PatientRiskDemo {
         // A patient the neuron has never seen
         final double[] newPatient = { 0.4, 0.5, 0.75 };
         System.out.printf(
-                "%nNew patient (cholesterol %.2f): predicted risk %.3f%n",
+                "%nNew patient (blood pressure %.2f, BMI %.2f, cholesterol %.2f):"
+                        + " predicted risk %.3f%n",
+                newPatient[BLOOD_PRESSURE], newPatient[BMI],
                 newPatient[CHOLESTEROL],
                 neuron.predict(makePatient(newPatient)));
 
