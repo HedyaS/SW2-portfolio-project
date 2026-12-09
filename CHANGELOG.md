@@ -6,6 +6,124 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+// Added for new features.
+// Changed for changes in existing functionality.
+// Deprecated for soon-to-be removed features.
+// Removed for now removed features.
+// Fixed for any bug fixes.
+// Security in case of vulnerabilities.
+
+
+
+## [2026.12.08]
+
+### Added
+
+- Completed the portfolio project reflection
+- Added "What I Learned" and "Design Decisions" sections to the README
+
+### Updated
+
+- Rewrote the main README for the FeatureNeuron component
+- Changed `PatientRiskDemo` to use blood pressure, BMI, and cholesterol
+
+## [2026.12.07]
+
+### Added
+
+- Completed the portfolio project reflection
+- Designed test suite for FeatureNeuron component: 44 JUnit tests in
+  `FeatureNeuron1LTest` (constructor, kernel, and Standard methods) and
+  `FeatureNeuronTest` (secondary methods, `toString`, `equals`, and
+  `hashCode`)
+- Designed two different use cases for FeatureNeuron component:
+  `PatientRiskDemo` (trains on patient data to predict risk and report the
+  most influential feature) and `LogicGate` (uses FeatureNeuron as its
+  representation to learn AND, OR, and NAND, and shows that a single neuron
+  cannot learn XOR)
+- Added Javadoc to every secondary and common method in
+  `FeatureNeuronSecondary`
+
+### Updated
+
+- Changed project structure to place the component in the
+  `components.featureneuron` package
+- Fixed `toString` formatting (removed an extra space after `bias=`), which
+  was caught by the new tests
+- Fixed Checkstyle warnings (missing newline at end of file, design for
+  extension)
+
+## [2026.12.06]
+
+### Added
+
+- Designed kernel implementation `FeatureNeuron1L` for FeatureNeuron
+  component, represented as a `Map<String, Double>` of weights and a
+  `double` bias
+- Added convention and correspondence for `FeatureNeuron1L`
+
+### Updated
+
+- Changed `toString` output format to `{bias=..., features={...}}` for
+  readability
+
+
+
+## [2026.12.05]
+
+### Added
+
+- Designed abstract class `FeatureNeuronSecondary` for FeatureNeuron component
+- Implemented all secondary methods (`weightedSum`, `predict`, `train`,
+  `mostInfluentialFeature`) using only kernel and Standard methods
+- Implemented the common methods `toString`, `equals`, and `hashCode`
+  using only kernel and Standard methods
+- Added assertions that check each method's preconditions and the
+  preconditions of every kernel method call (design by contract)
+
+### Updated
+
+- Changed design to include a `hasFeature` kernel method, because
+  `addFeature` requires that a name is not already a feature, and the kernel
+  had no way for clients to check that precondition
+- Changed secondary methods to use a temporary `FeatureNeuron` (made with
+  `newInstance`) instead of a temporary `Map`, because the abstract class
+  cannot access the representation
+
+
+## [2026.12.04]
+
+### Added
+
+- Designed kernel and enhanced interfaces for FeatureNeuron component
+- Added a hierarchy diagram for FeatureNeuron
+
+### Updated
+
+- Changed design so `removeAnyFeature` returns a `Map.Pair` instead of a
+  custom `Feature` class
+- Renamed the proof of concept to FeatureNeuronProofOfConcept so the
+  enhanced interface can use the name FeatureNeuron
+
+## [2026.12.03]
+
+### Added
+- Added component 3 (TrainableNeuron) design in 01 component-brainstorming
+- Completed all component designs in 01 component-brainstorming
+- added design choice arugment
+- Added FeatureNeuron.java (02- component-proof-of-concept)
+- Completed kernal methods in FeatureNeuron.java as part of part 02
+- Added Secondary methods(predict and train) in FeatureNeuron.java as part of part
+
+## [2026.12.02]
+
+### Added
+- Added interests section in 01 component-brainstorming
+- Added component 1 (neuron) design in 01 component-brainstorming
+- Added component 1 (FeatureNeuron) design in 01 component-brainstorming
+
+
+
 ## [Unreleased]
 
 - Fixed an issue where the course URLs dropped the `web-sw1` paths

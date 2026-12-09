@@ -1,4 +1,123 @@
-# Portfolio Project
+
+# FeatureNeuron
+
+This is an artificial neuron whose weights are labeled by feature names (ex. "age", "cholesterol"). It can learn from patient data and show which feature had the biggest impact on its prediction. This is a portfolio project for Software 2 at OSU.
+
+## Why I Built This
+
+This idea stemmed from my interest in healthcare and AI. I have some previous experience from the summer of 2026; I was part of an Algoverse group researching Arc Institute's STATE virtual cell model, and the big question for each of these projects is along the lines of "which inputs matter". From my previous experience, I have a strong interest in which features of a larger component play deciding roles and how much, whether that be in a singular artificial neuron or a larger biological model. Building and seeing the inner workings of a single artificial neuron helped me see those connections at a deeper level, and I think it was an interesting starting point to explore those bigger connections.
+
+## What It Can Do
+
+There are several methods (kernel and secondary) within this component that are able to do the following:
+- `addFeature`: adds a feature with a starting weight
+- `predict`: gives a value between 0 and 1
+- `train`: learns from labeled examples
+- `mostInfluentialFeature`: reports which input drives the prediction
+
+
+## Quick Example
+
+```java
+FeatureNeuron neuron = new FeatureNeuron1L();
+neuron.addFeature("bloodPressure", 0.0);
+neuron.addFeature("BMI", 0.0);
+neuron.addFeature("cholesterol", 0.0);
+
+Map<String, Double> patient = new Map1L<>();
+patient.add("bloodPressure", 0.3);
+patient.add("BMI", 0.4);
+patient.add("cholesterol", 0.9);
+
+neuron.train(patient, 1.0, 0.5);    // label 1 = high risk, learning rate 0.5
+System.out.println(neuron.predict(patient));          // about 0.626 (was 0.5)
+System.out.println(neuron.mostInfluentialFeature());  // cholesterol
+```
+
+After a single training step, the prediction for this patient moves from
+0.5 toward 1, and the neuron already reports cholesterol as the feature
+with the most influence.
+
+
+
+## Use Cases
+
+- **`PatientRiskDemo`** trains a neuron on six made-up patients' data: blood pressure, BMI, cholesterol. Before training, every prediction is 0.5., and after 1000 rounds, high-risk patients are predicted near 1 and low-risk patients near 0, and `mostInfluentialFeature` reports [result], in this case cholesterol.
+- **`LogicGate`** uses a `FeatureNeuron` *inside* another class as its representation. Each gate learns its behavior from a truth table: it learns AND, OR, and NAND correctly, but not XOR. A single neuron can only separate true from false with one straight line, and XOR needs two,  and that is why real neural networks stack neurons into layers.
+
+
+## How It's Built
+
+This project follows the OSU component discipline and is built following the portfolio project template (below: 'Portfolio Project Set Up Instructions (Original README)')
+
+- `FeatureNeuronKernel`: the minimal methods
+- `FeatureNeuron`: prediction, training, and interpretability
+- `FeatureNeuronSecondary`: built only from kernel methods
+- `FeatureNeuron1L`: stores the data as a Map plus a bias
+
+## Design Decisions
+
+- **Why a `Map` for the weights:** every feature has a unique name, which is exactly how `Map` keys work, so duplicate names are impossible by design. It also made each kernel method simple (`addFeature` is `Map.add`, `hasFeature` is `Map.hasKey`, `numFeatures` is `Map.size`) and lets the neuron look up a feature's value by name quickly during training.
+- **Why `hasFeature` is in the kernel:** `addFeature` requires that the name isn't already a feature, but my original kernel gave callers no way to check that, so when I noticed, I added `hasFeature` in part 4 so every caller, including my own secondary methods, can check the precondition before calling `addFeature`.
+- **Why feature names are just `String`s:** the component doesn't know or care what the features mean. Whoever uses it picks the names, so the same neuron works for patient data (`"bloodPressure"`, `"cholesterol"`) and for logic gates (`"a"`, `"b"`). I change my demo's features without touching a single line of the component.
+
+## Project Structure
+
+
+```text
+src/
+    PatientRiskDemo.java          use case 1: patient risk prediction
+    LogicGate.java                use case 2: logic gates that learn
+    components/featureneuron/
+        FeatureNeuronKernel.java      kernel interface
+        FeatureNeuron.java            enhanced interface
+        FeatureNeuronSecondary.java   secondary + common methods
+        FeatureNeuron1L.java          kernel implementation
+
+test/components/featureneuron/
+    FeatureNeuron1LTest.java      kernel + Standard method tests
+    FeatureNeuronTest.java        secondary + common method tests
+doc/                              assignment write-ups (parts 1-6)
+lib/                              OSU components.jar and JUnit
+```
+
+
+## Running It
+
+1. Open the project folder in VS Code (with the Java extensions installed). The OSU `components.jar` and JUnit are already in `lib/`.
+2. **Run a demo:** open `PatientRiskDemo.java` or `LogicGate.java` and clic **Run** above `main`.
+3. **Run the tests:** open the **Testing** tab (beaker icon) and run all tests. All 44 should pass.
+
+## What I Learned
+
+- Layering only really clicked once I had to use it- in my proof of concept, I could read the fields directly, but when I rewrote the same logic in the abstract class using only kernel methods, that is when I really understood why the kernel/secondary split exists: the secondary code works no matter how the data is stored.
+- Contracts and asserts catch real bugs- when I changed my demo's features, a name mismatch ("cholesterol" vs. "scholestoral") crashed right away with a clear precondition message instead of quietly giving wrong answers so I had to go back and fix that.
+- Code that compiles can still be wrong. Typing `label = this.predict(...)` instead of `label - this.predict(...)` compiled fine but meant the neuron never actually learned, and so I noticed that testing against hand-calculated values is what catches mistakes like that.
+- "Learning" is just small corrections, repeated- watching my neuron go from guessing 0.5 for everything to 0.99 and 0.00, one nudge at a time, made the idea behind much larger AI models (including LLMs) feel a lot less mysterious. I knew that those small nudges was what was happening, but building it and seeing it happen at this scale made me understand more clearly how it works.
+- My logic gate learned AND, OR, and NAND but could never learn XOR, which showed me firsthand why real neural networks use layers and what type of limits one neuron has.
+
+
+## What's Next
+
+I can use this project to build off of for future projects if I wanted to, for example, by making the scale of this single neuron bigger, adding multiple neurons to this, etc.
+
+## Disclaimer
+
+The patient data is made up for demonstration, and this is not a medical tool.
+
+## Acknowledgments
+
+Built from the OSU Software 2 portfolio project template by jrg94
+
+
+
+
+
+
+
+
+
+# Portfolio Project Set Up Instructions (Original README by jrg94)
 
 The purpose of this repo is to provide a framework for creating your own
 component in the software sequence discipline. If you were unsure whether
@@ -66,7 +185,7 @@ feature of letting you open a repo directly in VSCode from the
 
 When you open VSCode with this project, you should get a notification in the
 bottom right corner that there are some recommended extensions to install.
-Click install all. If you ignored this message or it never came up, feel free
+Click Install all. If you ignored this message or it never came up, feel free
 to press CTRL+SHIFT+P and type "Show Recommended Extensions". Install all of the
 extensions listed.
 
