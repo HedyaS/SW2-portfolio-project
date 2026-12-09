@@ -14,6 +14,19 @@ the following form: YYYY.0M.0D.
 // Security in case of vulnerabilities.
 
 
+
+## [2026.12.08]
+
+### Added
+
+- Completed the portfolio project reflection
+- Added "What I Learned" and "Design Decisions" sections to the README
+
+### Updated
+
+- Rewrote the main README for the FeatureNeuron component
+- Changed `PatientRiskDemo` to use blood pressure, BMI, and cholesterol
+
 ## [2026.12.07]
 
 ### Added
