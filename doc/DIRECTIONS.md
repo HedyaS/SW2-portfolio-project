@@ -76,18 +76,18 @@ a few sentences per question would be ideal.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+I think that I understand software development alot more now after completing this project, It really helped me understand how each of the methods are made and tied together, and understanding how everything stacks on the previous this gave me an understanding of how everything works and how it can be used. For example, having to choose what goes into kernal vs. secondary helped me get a deeper undersntanding of the methods and how their roles play into each other. Creating the proof of concept was also ery helpful because I cude outline what I wanted to do before doing it from scratch. Using git throught this semester and this project also let me get more cofterble with using it.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+Some gapes where uderstanding why the kernal and secoary is split
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+I definetly appriciate the art of software development alot more now. Previously It seemed really surface level, but now that I saw and worked with the inner workings of it I have a clearer understanding of what goes into it ad how everything is connected and used.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -95,25 +95,27 @@ a few sentences per question would be ideal.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+Some skills I picked up inlude java infterfaes and abstract classes, design by contract, and JUnit testing. This also helped me with writing cleaner code and getting an understanding of how a neuron learns (gradient decent)
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Designed a __ in java
+- developes JUnit tests
+- Built
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+Building this has made me more interested and exited to learn more about LLMs and how they work. I only bult 1 neuron, it would be so interesting to see how many of them work together.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+I could try expanding this project and try working o a real pulic helth dataset. I could also contonue doing reaserch and looking at the artificial neurons in AI/LLMs. I can add this project to my resume/github to show some of my work. I could also try to use this idea for fuure hakathos.
 
 ## Assignment Advice
 
